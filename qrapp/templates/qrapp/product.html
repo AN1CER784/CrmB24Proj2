@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+
+  <main class="wrap">
+    <article class="card">
+      <div class="media">
+        {% if product.image %}
+          <img
+            alt="Изображение товара"
+            src="{{ product.image }}" />
+        {% else %}
+          <div class="empty">Нет изображения</div>
+        {% endif %}
+      </div>
+
+      <div class="content">
+        <h1 class="title">
+	        {{ product.name }}
+        </h1>
+        <p class="meta">
+          Цена:
+          <span>
+            {{ product.price }} {{ product.currency }}
+          </span>
+	        <br>
+        Описание:
+        {{ product.description }}
+        </p>
+      </div>
+    </article>
+  </main>
+
+{% endblock %}

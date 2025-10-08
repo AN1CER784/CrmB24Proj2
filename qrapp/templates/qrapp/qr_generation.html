@@ -1,0 +1,53 @@
+{% block content %}
+	<style>
+.link-url{
+  max-width: min(720px, 90vw);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.35;
+}
+.link-url a{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* читаемее для URL */
+  font-size: 14px;
+}
+	</style>
+<div class="page">
+
+  <div class="card">
+    <form class="form-grid" action="{% url 'qrapp:generate_qr' %}" method="POST">
+      {% csrf_token %}
+      <div class="field">
+        <label for="id-input">ID товара</label>
+        <input id="id-input" type="number" name="id" required>
+      </div>
+      <button class="btn" type="submit">Сгенерировать</button>
+    </form>
+  </div>
+
+  {% if product %}
+  <div class="card">
+    <div class="result-head">
+      <h2 style="margin:0">QR сгенерирован</h2>
+      <span class="muted">для товара</span>
+      <strong>{{ product.NAME|default:"Без названия" }}</strong>
+    </div>
+
+        <p class="muted link-url">
+  <a href="{{ product.qr_url }}" target="_blank" rel="noopener">{{ product.qr_url }}</a>
+</p>
+
+
+    <div class="qr-box">
+      <img
+        src="data:image/png;base64,{{ product.qr }}"
+        alt="QR для {{ product.NAME|default:'товара' }}"
+        width="240" height="240"
+        loading="lazy"
+      />
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}
